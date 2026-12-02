@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Studio v2.3.1 • Face ID 3D &amp; Jawab Tugas Cepat | #adit</title>
+  <title>Ai pintar v2.3.1 • Asisten Ujian Akurat | Dev #adit</title>
   <style>
     :root {
-      --bg-deep: #030614;
-      --bg-glass: rgba(12, 19, 38, 0.74);
-      --border-glass: rgba(148, 163, 184, 0.16);
-      --neon-cyan: #00f0ff;
-      --neon-indigo: #6366f1;
-      --neon-purple: #b84dff;
-      --neon-emerald: #10b981;
-      --neon-pink: #f43f5e;
-      --neon-amber: #f59e0b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-base: #020919;
+      --bg-surface: rgba(8, 22, 52, 0.76);
+      --bg-surface-strong: rgba(6, 17, 42, 0.92);
+      --border-blue: rgba(56, 189, 248, 0.22);
+      --border-glow: rgba(0, 210, 255, 0.45);
+      --blue-electric: #00d2ff;
+      --blue-royal: #2563eb;
+      --blue-sapphire: #3b82f6;
+      --blue-sky: #38bdf8;
+      --emerald: #10b981;
+      --danger: #f43f5e;
+      --amber: #f59e0b;
+      --text-main: #f0f9ff;
+      --text-muted: #93c5fd;
+      --text-dim: #64748b;
     }
 
     * {
@@ -27,7 +31,7 @@
     }
 
     body {
-      background: var(--bg-deep);
+      background-color: var(--bg-base);
       color: var(--text-main);
       min-height: 100dvh;
       overflow-x: hidden;
@@ -40,77 +44,81 @@
       vertical-align: middle;
     }
 
-    /* ================= AURORA CYBER BACKGROUND ================= */
-    .aurora-bg {
+    /* ================= BACKGROUND BIRU MODERN FUTURISTIK ================= */
+    .blue-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 20% 15%, rgba(0, 240, 255, 0.12), transparent 45%),
-                  radial-gradient(circle at 80% 80%, rgba(184, 77, 255, 0.14), transparent 45%),
-                  radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.07), transparent 55%);
-    }
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.45;
-      animation: orbitGlow 16s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 400px; height: 400px;
-      background: linear-gradient(135deg, #00f0ff, #3b82f6);
-      top: -120px; left: -90px;
-    }
-    .orb-2 {
-      width: 440px; height: 440px;
-      background: linear-gradient(135deg, #a855f7, #f43f5e);
-      bottom: -140px; right: -90px;
-      animation-delay: -6s;
-    }
-    .orb-3 {
-      width: 300px; height: 300px;
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      top: 45%; left: 50%;
-      transform: translate(-50%, -50%);
-      opacity: 0.2;
-      animation-delay: -10s;
-    }
-    @keyframes orbitGlow {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -30px) scale(1.15); }
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.22), transparent 46%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.2), transparent 52%),
+        linear-gradient(180deg, #020817 0%, #04122e 55%, #020b1f 100%);
     }
 
-    /* Developer Tag #adit */
+    .blue-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+    }
+
+    .blue-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.42;
+      animation: floatBlue 15s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #00d2ff, #1d4ed8);
+      top: -130px; left: -100px;
+    }
+    .orb-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #2563eb, #0284c7);
+      bottom: -150px; right: -100px;
+      animation-delay: -6s;
+    }
+    @keyframes floatBlue {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.1); }
+    }
+
     .dev-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 13px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(184, 77, 255, 0.22));
-      border: 1px solid rgba(184, 77, 255, 0.45);
-      color: #e9d5ff;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.16);
     }
 
     .pulse-dot {
       width: 8px; height: 8px;
       border-radius: 50%;
-      background: var(--neon-emerald);
-      box-shadow: 0 0 12px var(--neon-emerald);
+      background: var(--blue-electric);
+      box-shadow: 0 0 12px var(--blue-electric);
       animation: pulse 1.7s infinite;
     }
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.5; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
 
-    /* ================= 1. DASHBOARD AWAL ================= */
+    /* ================= 1. DASHBOARD AWAL (KONSEP BIRU MODERN) ================= */
     #dashboard-screen {
       position: relative;
       z-index: 1;
@@ -119,13 +127,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 18px 28px;
+      padding: 26px 18px 28px;
     }
     #dashboard-screen.hidden { display: none; }
 
     .dash-top-bar {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -137,18 +145,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: #67e8f9;
+      background: rgba(0, 210, 255, 0.12);
+      border: 1px solid rgba(0, 210, 255, 0.38);
+      color: #7dd3fc;
       font-size: 12.5px;
       font-weight: 600;
       backdrop-filter: blur(12px);
     }
 
     .hero-center {
-      max-width: 600px;
+      max-width: 620px;
       width: 100%;
       text-align: center;
       display: flex;
@@ -160,35 +168,36 @@
     }
 
     .hero-emblem {
-      width: 92px; height: 92px;
+      width: 96px; height: 96px;
       border-radius: 28px;
       padding: 3px;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-indigo), var(--neon-purple));
-      box-shadow: 0 14px 45px rgba(0, 240, 255, 0.32);
+      background: linear-gradient(135deg, #00d2ff, #2563eb, #38bdf8);
+      box-shadow: 0 16px 48px rgba(0, 210, 255, 0.35);
     }
     .hero-emblem-inner {
       width: 100%; height: 100%;
       border-radius: 25px;
-      background: #070c1c;
+      background: #041029;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .hero-title {
-      font-size: clamp(28px, 6vw, 44px);
+      font-size: clamp(29px, 6vw, 45px);
       font-weight: 850;
-      line-height: 1.14;
-      background: linear-gradient(135deg, #ffffff 15%, #00f0ff 55%, #d8b4fe 100%);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 15%, #7dd3fc 55%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-desc {
-      color: var(--text-muted);
+      color: #bfdbfe;
       font-size: 15px;
       line-height: 1.65;
-      max-width: 490px;
+      max-width: 500px;
+      opacity: 0.9;
     }
 
     .btn-enter-ai {
@@ -197,52 +206,27 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 18px 40px;
+      padding: 18px 42px;
       font-size: 18px;
       font-weight: 800;
-      color: #fff;
+      color: #ffffff;
       border: none;
-      border-radius: 22px;
+      border-radius: 20px;
       cursor: pointer;
-      background: linear-gradient(135deg, #00d4ff 0%, #6366f1 50%, #b84dff 100%);
-      box-shadow: 0 14px 38px rgba(0, 212, 255, 0.38), 0 0 0 1px rgba(255,255,255,0.22) inset;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #1d4ed8 100%);
+      box-shadow: 0 14px 40px rgba(14, 165, 233, 0.45), 0 0 0 1px rgba(186, 230, 253, 0.28) inset;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-enter-ai:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 20px 48px rgba(168, 85, 247, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 210, 255, 0.55);
     }
     .btn-enter-ai:active { transform: scale(0.97); }
-
-    /* Intruder Alert Banner di Dashboard */
-    #intruder-alert-banner {
-      display: none;
-      width: 100%;
-      max-width: 560px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.55);
-      color: #fda4af;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-align: left;
-      backdrop-filter: blur(12px);
-      animation: shakeAlert 0.45s ease;
-      align-items: center;
-      gap: 12px;
-    }
-    #intruder-alert-banner.show { display: flex; }
-    @keyframes shakeAlert {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
 
     /* Trust Logos Bawah */
     .trust-footer {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
@@ -252,162 +236,80 @@
       .trust-footer { grid-template-columns: repeat(2, 1fr); }
     }
     .trust-card {
-      background: var(--bg-glass);
-      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-blue);
       border-radius: 18px;
-      padding: 14px 10px;
+      padding: 15px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       text-align: center;
       backdrop-filter: blur(14px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .trust-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
     }
     .trust-icon {
-      width: 40px; height: 40px;
-      border-radius: 12px;
+      width: 42px; height: 42px;
+      border-radius: 13px;
       display: flex; align-items: center; justify-content: center;
+      background: rgba(14, 165, 233, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
-    .t-cyan { background: rgba(0, 240, 255, 0.15); color: #22d3ee; }
-    .t-green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .t-purple { background: rgba(184, 77, 255, 0.15); color: #d8b4fe; }
-    .t-blue { background: rgba(99, 102, 241, 0.18); color: #818cf8; }
-    .trust-label { font-size: 13px; font-weight: 700; color: #f1f5f9; }
-    .trust-sub { font-size: 11px; color: var(--text-muted); }
+    .trust-label { font-size: 13.5px; font-weight: 700; color: #f0f9ff; }
+    .trust-sub { font-size: 11px; color: #93c5fd; opacity: 0.85; }
 
-    /* ================= 2. GERBANG FACE ID 3D PARTIKEL ================= */
-    #faceid-screen {
+    /* ================= 2. MODAL USERNAME ================= */
+    #username-modal {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 40;
-      background: rgba(3, 6, 20, 0.96);
-      backdrop-filter: blur(20px);
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px 18px 26px;
-    }
-    #faceid-screen.open { display: flex; }
-
-    .faceid-top {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .faceid-stage {
-      position: relative;
-      width: 310px;
-      height: 310px;
-      border-radius: 50%;
-      display: flex;
+      z-index: 60;
+      background: rgba(2, 9, 25, 0.84);
+      backdrop-filter: blur(16px);
       align-items: center;
       justify-content: center;
-      margin: auto 0;
+      padding: 20px;
     }
+    #username-modal.open { display: flex; }
 
-    .faceid-ring-glow {
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--neon-cyan), var(--neon-indigo), var(--neon-purple), var(--neon-emerald), var(--neon-cyan));
-      animation: spinSlow 4s linear infinite;
-      opacity: 0.7;
-      filter: blur(4px);
-    }
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-
-    .faceid-viewport {
-      position: relative;
-      width: 298px;
-      height: 298px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #040712;
-      border: 2px solid rgba(0, 240, 255, 0.35);
-      z-index: 2;
-    }
-
-    #faceid-video {
-      position: absolute;
-      inset: 0;
+    .modal-card {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-      opacity: 0.34;
-    }
-
-    #particle-3d-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .faceid-info-box {
-      text-align: center;
-      max-width: 440px;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(10, 27, 64, 0.95), rgba(5, 15, 38, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 210, 255, 0.15);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      gap: 16px;
     }
-
-    .faceid-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: rgba(0, 240, 255, 0.14);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      color: #67e8f9;
+    .modal-icon-head {
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
     }
-    .faceid-status-badge.ok {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.6);
-      color: #6ee7b7;
-    }
-    .faceid-status-badge.danger {
-      background: rgba(244, 63, 94, 0.2);
-      border-color: rgba(244, 63, 94, 0.65);
-      color: #fda4af;
-    }
-
-    .faceid-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 6px;
-    }
-
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+    .modal-input {
+      width: 100%;
+      padding: 14px 16px;
       border-radius: 14px;
-      border: 1px solid var(--border-glass);
-      background: rgba(30, 41, 59, 0.85);
-      color: #f8fafc;
-      font-size: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(2, 11, 28, 0.8);
+      color: #fff;
+      font-size: 15px;
       font-weight: 600;
-      cursor: pointer;
+      outline: none;
     }
-    .btn-pill.primary {
-      background: linear-gradient(135deg, #00d4ff, #6366f1);
-      border: none;
+    .modal-input:focus {
+      border-color: var(--blue-electric);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.18);
     }
 
     /* ================= 3. MODE AI ================= */
@@ -417,7 +319,7 @@
       height: 100dvh;
       display: none;
       flex-direction: column;
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
     #ai-screen.active { display: flex; }
@@ -426,57 +328,80 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 12px 14px;
-      background: rgba(7, 11, 25, 0.86);
-      border-bottom: 1px solid var(--border-glass);
+      background: var(--bg-surface-strong);
+      border-bottom: 1px solid var(--border-blue);
       backdrop-filter: blur(18px);
     }
     .header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       width: 40px; height: 40px;
       border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border-blue);
+      background: rgba(15, 35, 78, 0.7);
       color: var(--text-main);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s, transform 0.15s;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .icon-btn:hover { background: rgba(51, 65, 85, 0.9); }
+    .icon-btn:hover {
+      background: rgba(30, 64, 138, 0.85);
+      border-color: var(--border-glow);
+    }
     .icon-btn:active { transform: scale(0.94); }
 
-    /* Mini Live Guard Face ID 3D Badge di Header */
-    .guard-hud {
+    .user-badge-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      font-size: 11.5px;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #e0f2fe;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #6ee7b7;
+      cursor: pointer;
+      max-width: 155px;
     }
-    .guard-hud.warn {
-      background: rgba(244, 63, 94, 0.2);
-      border-color: rgba(244, 63, 94, 0.65);
+    .user-badge-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Tombol Senyapkan Suara AI */
+    .btn-mute-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-mute-toggle.muted {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
       color: #fda4af;
-    }
-    #guard-mini-canvas {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #020617;
-      border: 1px solid rgba(0, 240, 255, 0.45);
     }
 
     .btn-smart-cam {
@@ -485,9 +410,9 @@
       gap: 7px;
       padding: 9px 13px;
       border-radius: 12px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(99, 102, 241, 0.22));
-      color: #67e8f9;
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(37, 99, 235, 0.32));
+      color: #e0f2fe;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
@@ -508,12 +433,7 @@
     .msg-wrapper {
       display: flex;
       gap: 10px;
-      max-width: 88%;
-      animation: msgIn 0.22s ease;
-    }
-    @keyframes msgIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      max-width: 89%;
     }
     .msg-wrapper.user {
       align-self: flex-end;
@@ -524,36 +444,30 @@
       flex-direction: row;
     }
 
-    /* Avatar Logo Orang (User) & Logo AI Muter */
     .avatar-circle {
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border-radius: 50%;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       margin-top: 2px;
     }
     .avatar-user {
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      border: 2px solid rgba(103, 232, 249, 0.55);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: 2px solid rgba(125, 211, 252, 0.6);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
     }
     .avatar-ai {
-      background: linear-gradient(135deg, #4f46e5, #b84dff);
-      border: 2px solid rgba(216, 180, 254, 0.55);
+      background: linear-gradient(135deg, #1d4ed8, #00d2ff);
+      border: 2px solid rgba(186, 230, 253, 0.6);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+      box-shadow: 0 4px 16px rgba(0, 210, 255, 0.35);
     }
-
-    /* Logo AI Berputar Saat Menjawab */
     .avatar-ai.spinning svg {
-      animation: spinAiLogo 0.9s linear infinite;
+      animation: spinAiLogo 0.85s linear infinite;
     }
     .avatar-ai.spinning {
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.85), 0 0 0 3px rgba(0, 240, 255, 0.25);
+      box-shadow: 0 0 22px rgba(0, 210, 255, 0.9), 0 0 0 3px rgba(0, 210, 255, 0.25);
     }
     @keyframes spinAiLogo {
       from { transform: rotate(0deg); }
@@ -572,214 +486,287 @@
       padding: 13px 16px;
       border-radius: 18px;
       font-size: 14.5px;
-      line-height: 1.58;
+      line-height: 1.6;
       word-wrap: break-word;
-      white-space: pre-wrap;
     }
     .msg-wrapper.user .msg-bubble {
-      background: linear-gradient(135deg, #0284c7, #6366f1);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
       border-top-right-radius: 4px;
-      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
     }
     .msg-wrapper.ai .msg-bubble {
-      background: var(--bg-glass);
-      border: 1px solid var(--border-glass);
-      color: #f1f5f9;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-blue);
+      color: #f0f9ff;
       border-top-left-radius: 4px;
       backdrop-filter: blur(14px);
     }
 
+    .ai-formatted-text p { margin-bottom: 8px; }
+    .ai-formatted-text p:last-child { margin-bottom: 0; }
+    .ai-formatted-text strong { color: #7dd3fc; font-weight: 700; }
+
+    /* Bar Aksi di Bawah Bubble AI: Salin Teks & Putar Audio */
+    .ai-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .msg-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-blue);
+      background: rgba(10, 27, 64, 0.72);
+      color: #bae6fd;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .msg-action-btn:hover {
+      border-color: var(--blue-electric);
+      color: #fff;
+    }
+    .msg-action-btn.copied {
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
     .msg-meta {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #93c5fd;
       margin-top: 5px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      opacity: 0.85;
     }
 
-    .welcome-feature-list {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .welcome-feature-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13.5px;
-      line-height: 1.45;
-    }
-
-    /* Foto Bulat Ceklis di Chat */
-    .chat-photo-round-wrap {
+    /* Foto Ujian HD di Chat (Kotak Rapi + Lencana HD Ceklis) */
+    .chat-photo-hd-wrap {
       position: relative;
-      width: 118px; height: 118px;
       margin-bottom: 8px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #10b981, #00f0ff);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
-    }
-    .chat-photo-round-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-    .chat-photo-check {
-      position: absolute;
-      bottom: 2px; right: 2px;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: #10b981;
-      border: 3px solid #060b19;
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .chat-photo-gallery {
-      max-width: 240px;
-      max-height: 220px;
       border-radius: 14px;
-      margin-bottom: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      max-width: 260px;
+    }
+    .chat-photo-hd-wrap img {
+      width: 100%;
+      max-height: 240px;
       object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.22);
       display: block;
     }
+    .hd-badge-corner {
+      position: absolute;
+      top: 8px; right: 8px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.88);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-    /* ================= 4. KAMERA DIAM JANGAN GOYANG ================= */
+    /* Player VN di Chat */
+    .vn-audio-player {
+      width: 225px;
+      height: 36px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    /* ================= 4. KAMERA FULL SCREEN POP-UP OTOMATIS HD ================= */
     #camera-panel {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 55;
-      background: rgba(3, 6, 20, 0.95);
-      backdrop-filter: blur(20px);
+      z-index: 70;
+      background: #000;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 16px;
     }
     #camera-panel.open { display: flex; }
 
-    .cam-top-bar {
+    #cam-video {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-width: 460px;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Overlay Bingkai Ujian Full Screen */
+    .cam-fullscreen-overlay {
+      position: relative;
+      z-index: 2;
+      flex: 1;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      padding: 18px 16px 26px;
+      background: linear-gradient(180deg, rgba(2,9,25,0.72) 0%, transparent 22%, transparent 74%, rgba(2,9,25,0.86) 100%);
+    }
+
+    .cam-top-bar {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .cam-status-pill {
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
+      background: rgba(2, 16, 40, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+      backdrop-filter: blur(10px);
     }
     .cam-status-pill.still {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.55);
+      border-color: rgba(16, 185, 129, 0.8);
       color: #6ee7b7;
     }
 
-    .cam-circle-stage {
+    /* Bingkai Fokus Kertas Ujian */
+    .cam-focus-frame {
       position: relative;
-      width: 290px;
-      height: 290px;
+      width: min(88vw, 560px);
+      height: min(56dvh, 460px);
+      margin: auto;
+      border-radius: 20px;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 0 2000px rgba(2, 8, 23, 0.25);
+      pointer-events: none;
+    }
+    .frame-corner {
+      position: absolute;
+      width: 28px; height: 28px;
+      border-color: var(--blue-electric);
+      border-style: solid;
+    }
+    .fc-tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 14px; }
+    .fc-tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 14px; }
+    .fc-bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 14px; }
+    .fc-br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 14px; }
+
+    .cam-rule-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(2, 11, 28, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cam-bottom-area {
       display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 12px;
+    }
+    .cam-progress-track {
+      width: min(86vw, 420px);
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+    .cam-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00d2ff, #10b981);
+      transition: width 0.1s linear;
+    }
+
+    .cam-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
       justify-content: center;
     }
-    .cam-ring-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
-      transform: rotate(-90deg);
-      pointer-events: none;
-      z-index: 3;
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(7, 20, 48, 0.88);
+      color: #f0f9ff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .cam-ring-bg {
-      fill: none;
-      stroke: rgba(148, 163, 184, 0.22);
-      stroke-width: 8;
+    .btn-pill.primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: none;
     }
-    .cam-ring-progress {
-      fill: none;
-      stroke: #10b981;
-      stroke-width: 8;
-      stroke-linecap: round;
-      stroke-dasharray: 854.5;
-      stroke-dashoffset: 854.5;
-      transition: stroke-dashoffset 0.1s linear;
-    }
-    .cam-video-mask {
-      width: 266px; height: 266px;
-      border-radius: 50%;
-      overflow: hidden;
-      position: relative;
-      background: #0f172a;
-      box-shadow: 0 0 42px rgba(0, 240, 255, 0.25);
-    }
-    #cam-video {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+
     .cam-flash {
-      position: absolute;
+      position: fixed;
       inset: 0;
       background: #fff;
       opacity: 0;
       pointer-events: none;
-      z-index: 4;
-      transition: opacity 0.16s ease;
+      z-index: 75;
+      transition: opacity 0.15s ease;
     }
-    .cam-flash.active { opacity: 0.9; }
+    .cam-flash.active { opacity: 0.92; }
 
-    .snap-result-overlay {
-      position: absolute;
+    /* Pop Up Full Screen Selesai Otomatis */
+    .snap-popup-done {
+      position: fixed;
       inset: 0;
-      border-radius: 50%;
-      background: rgba(6, 78, 59, 0.62);
+      z-index: 80;
+      background: rgba(2, 10, 28, 0.92);
+      backdrop-filter: blur(18px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 5;
-      animation: popCheck 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
     }
-    .snap-result-overlay.show { display: flex; }
-    @keyframes popCheck {
-      from { transform: scale(0.5); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .big-check-circle {
-      width: 84px; height: 84px;
-      border-radius: 50%;
-      background: #10b981;
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 35px rgba(16, 185, 129, 0.85);
+    .snap-popup-done.show { display: flex; }
+    .snap-popup-preview {
+      width: min(82vw, 360px);
+      max-height: 44dvh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 2px solid var(--emerald);
+      box-shadow: 0 14px 45px rgba(16, 185, 129, 0.35);
     }
 
-    /* Composer Area */
+    /* ================= COMPOSER BAWAH ================= */
     .composer-wrapper {
       padding: 10px 14px 15px;
-      background: rgba(7, 11, 25, 0.9);
-      border-top: 1px solid var(--border-glass);
+      background: var(--bg-surface-strong);
+      border-top: 1px solid var(--border-blue);
       backdrop-filter: blur(18px);
     }
-    .mode-tugas-bar {
+    .composer-top-info {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -787,24 +774,6 @@
       font-size: 11.5px;
       color: var(--text-muted);
       gap: 8px;
-    }
-    .tugas-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: #67e8f9;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tugas-chip.off {
-      background: rgba(51, 65, 85, 0.4);
-      border-color: var(--border-glass);
-      color: #94a3b8;
     }
 
     #gallery-preview-bar {
@@ -814,31 +783,36 @@
       padding: 8px 12px;
       margin-bottom: 10px;
       border-radius: 14px;
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(12, 31, 70, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
     #gallery-preview-bar.show { display: flex; }
-    .preview-thumb-round {
-      position: relative;
-      width: 46px; height: 46px;
-      border-radius: 50%;
+    .preview-thumb-rect {
+      width: 52px; height: 46px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--blue-electric);
       flex-shrink: 0;
-      border: 2px solid #10b981;
     }
-    .preview-thumb-round img {
+    .preview-thumb-rect img {
       width: 100%; height: 100%;
       object-fit: cover;
-      border-radius: 50%;
     }
-    .preview-mini-check {
-      position: absolute;
-      bottom: -2px; right: -2px;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: #10b981;
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
+
+    /* Bar Rekaman VN (Voice Note) */
+    #vn-recording-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #fecdd3;
     }
+    #vn-recording-bar.show { display: flex; }
 
     .composer-bar {
       display: flex;
@@ -847,12 +821,15 @@
     }
     .composer-input-box {
       flex: 1;
-      background: rgba(30, 41, 59, 0.82);
-      border: 1px solid var(--border-glass);
+      background: rgba(10, 26, 62, 0.85);
+      border: 1px solid var(--border-blue);
       border-radius: 16px;
       padding: 10px 14px;
       display: flex;
       align-items: center;
+    }
+    .composer-input-box:focus-within {
+      border-color: var(--blue-electric);
     }
     .composer-input-box textarea {
       width: 100%;
@@ -865,29 +842,29 @@
       max-height: 110px;
       line-height: 1.4;
     }
-    .composer-input-box textarea::placeholder { color: var(--text-muted); }
+    .composer-input-box textarea::placeholder { color: #7dd3fc; opacity: 0.6; }
 
     .btn-send {
       width: 44px; height: 44px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #00d4ff, #6366f1);
+      background: linear-gradient(135deg, #00d2ff, #2563eb);
       color: #fff;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 210, 255, 0.35);
     }
     .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
-  <!-- Background Aurora Cyber -->
-  <div class="aurora-bg">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
+  <!-- Background Biru Modern -->
+  <div class="blue-bg">
+    <div class="blue-grid"></div>
+    <div class="blue-orb orb-1"></div>
+    <div class="blue-orb orb-2"></div>
   </div>
 
   <!-- ================= 1. DASHBOARD AWAL ================= -->
@@ -898,10 +875,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
         </svg>
-        <span>AI Studio API 2.3.1 • Jawab 1 Detik</span>
+        <span>AI pintar &amp; akurat</span>
       </div>
       <div class="dev-tag">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
         </svg>
         <span>Dev #adit</span>
@@ -909,21 +886,13 @@
     </div>
 
     <div class="hero-center">
-      <div id="intruder-alert-banner">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
-        <span>KEAMANAN FACE ID 3D: Terdeteksi wajah lain menengok / bukan pemilik resmi. Aplikasi otomatis dikembalikan.</span>
-      </div>
-
       <div class="hero-emblem">
         <div class="hero-emblem-inner">
-          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="url(#gradHero)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="url(#gradBlue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <defs>
-              <linearGradient id="gradHero" x1="0" y1="0" x2="24" y2="24">
-                <stop offset="0%" stop-color="#00f0ff"/>
-                <stop offset="100%" stop-color="#b84dff"/>
+              <linearGradient id="gradBlue" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#00d2ff"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
               </linearGradient>
             </defs>
             <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
@@ -931,44 +900,43 @@
         </div>
       </div>
 
-      <h1 class="hero-title">AI Cerdas 1 Detik &amp; Proteksi Face ID 3D</h1>
+      <h1 class="hero-title">Asisten Ujian Pintar &amp; Analisis pelajaran</h1>
       <p class="hero-desc">
-        Jawab tugas super cepat &amp; akurat, foto otomatis saat diam, upload galeri + pesan, serta wajib verifikasi <strong>Face ID Partikel 3D</strong> anti-intip.
+        Membaca kertas ujian dan screenshot soal secara teliti, menjawab cepat dengan penjelasan singkat yang rapi, serta dilengkapi suara audio dan Voice Note.
       </p>
 
       <button class="btn-enter-ai" id="btn-enter-ai">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
-          <circle cx="12" cy="10" r="3"/><path d="M7 18c1.3-2 3.2-3 5-3s3.7 1 5 3"/>
-        </svg>
         <span>Masuk Mode AI</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
       </button>
     </div>
 
     <!-- Tulisan + Full Logo di Bawah Dashboard -->
     <footer class="trust-footer">
       <div class="trust-card">
-        <div class="trust-icon t-cyan">
+        <div class="trust-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
           </svg>
         </div>
-        <div class="trust-label">Terpercaya</div>
-        <div class="trust-sub">Face ID 3D Resmi</div>
+        <div class="trust-label">Terpercaya 100%</div>
+        <div class="trust-sub">Sumber Jawaban Valid akurat</div>
       </div>
 
       <div class="trust-card">
-        <div class="trust-icon t-green">
+        <div class="trust-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
         </div>
         <div class="trust-label">Aman</div>
-        <div class="trust-sub">Anti-Intip Otomatis</div>
+        <div class="trust-sub">Riwayat Tersimpan</div>
       </div>
 
       <div class="trust-card">
-        <div class="trust-icon t-purple">
+        <div class="trust-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
             <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
@@ -976,181 +944,109 @@
           </svg>
         </div>
         <div class="trust-label">AI Akurat</div>
-        <div class="trust-sub">Jawab Tugas 1 Detik</div>
+        <div class="trust-sub">Teliti Foto Ujian</div>
       </div>
 
       <div class="trust-card">
-        <div class="trust-icon t-blue">
+        <div class="trust-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
           </svg>
         </div>
         <div class="trust-label">Benar</div>
-        <div class="trust-sub">Partikel 3D Akurat</div>
+        <div class="trust-sub">Penjelasan Rapi</div>
       </div>
     </footer>
   </section>
 
-  <!-- ================= 2. WAJIB FACE ID 3D PARTIKEL ================= -->
-  <section id="faceid-screen">
-    <div class="faceid-top">
-      <button class="icon-btn" id="btn-cancel-faceid" title="Kembali">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-      <div class="dev-tag">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span>Face ID 3D • #adit</span>
-      </div>
-    </div>
-
-    <div class="faceid-stage">
-      <div class="faceid-ring-glow"></div>
-      <div class="faceid-viewport">
-        <video id="faceid-video" autoplay playsinline muted></video>
-        <canvas id="particle-3d-canvas" width="298" height="298"></canvas>
-      </div>
-    </div>
-
-    <div class="faceid-info-box">
-      <div class="faceid-status-badge" id="faceid-status-badge">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-        </svg>
-        <span>Memuat Sensor Partikel 3D...</span>
-      </div>
-      <h2 id="faceid-heading" style="font-size:20px;font-weight:800;">Verifikasi Wajah Pemilik Resmi</h2>
-      <p id="faceid-sub" style="font-size:13px;color:#94a3b8;line-height:1.5;">
-        Arahkan wajah ke lingkaran partikel 3D. Jika ada orang lain yang menengok saat Mode AI aktif, aplikasi otomatis kembali.
-      </p>
-      <div class="faceid-actions">
-        <button class="btn-pill" id="btn-reset-owner" style="display:none;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+  <!-- ================= 2. MODAL INPUT USERNAME ================= -->
+  <div id="username-modal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="modal-icon-head">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
-          <span>Daftar Ulang Wajah Pemilik</span>
+        </div>
+        <button class="icon-btn" id="btn-close-username-modal" title="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
       </div>
+      <div>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;">Masukkan Username Anda</h2>
+        <p style="font-size:13px;color:#93c5fd;line-height:1.5;">
+          AI akan selalu menyebut nama Anda sesuai username dan menyimpan seluruh percakapan Anda secara permanen.
+        </p>
+      </div>
+      <input type="text" id="username-input" class="modal-input" placeholder="Contoh: Adit, Budi, Sari..." maxlength="28" />
+      <button class="btn-enter-ai" id="btn-confirm-username" style="width:100%;padding:14px 20px;font-size:15px;border-radius:14px;margin-top:0;">
+        <span>Masuk ke ai pintar</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </button>
     </div>
-  </section>
+  </div>
 
   <!-- ================= 3. MODE AI ================= -->
   <section id="ai-screen">
     <header class="ai-header">
       <div class="header-left">
-        <button class="icon-btn" id="btn-back-dashboard" title="Keluar ke Dashboard">
+        <button class="icon-btn" id="btn-back-dashboard" title="Kembali ke Dashboard">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6"/>
           </svg>
         </button>
 
-        <!-- HUD Guard Face ID 3D Live -->
-        <div class="guard-hud" id="guard-hud" title="Penjaga Face ID 3D Aktif">
-          <canvas id="guard-mini-canvas" width="26" height="26"></canvas>
-          <span id="guard-hud-icon" style="display:inline-flex;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
-            </svg>
-          </span>
-          <span id="guard-hud-text">Pemilik Resmi</span>
-        </div>
+        <button class="user-badge-btn" id="btn-edit-username" title="Ganti Username">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="header-username-text">User</span>
+        </button>
       </div>
 
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div class="dev-tag" style="padding:5px 10px;font-size:11px;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-          </svg>
-          <span>#adit</span>
-        </div>
+      <div class="header-right">
+        <button class="btn-mute-toggle" id="btn-mute-toggle" title="Senyapkan / Aktifkan Suara AI">
+          <span id="mute-icon-wrap"></span>
+          <span id="mute-text-label">Suara Aktif</span>
+        </button>
+
         <button class="btn-smart-cam" id="btn-open-camera">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
             <circle cx="12" cy="13" r="3"/>
           </svg>
-          <span>Foto Diam</span>
+          <span>Foto</span>
         </button>
       </div>
     </header>
 
-    <!-- Video tersembunyi untuk penjaga anti-intip background -->
-    <video id="guard-video" autoplay playsinline muted style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;"></video>
-
     <!-- Area Chat -->
-    <main class="chat-container" id="chat-container">
-      <div class="msg-wrapper ai">
-        <div class="avatar-circle avatar-ai">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-          </svg>
-        </div>
-        <div class="msg-content-col">
-          <div class="msg-bubble">
-            <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:#6ee7b7;margin-bottom:6px;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>Face ID 3D Pemilik Resmi Terverifikasi</span>
-            </div>
-            <div>Selamat datang di <strong>Mode AI (API AI Studio 2.3.1 • Dev #adit)</strong>.</div>
-            <div class="welcome-feature-list">
-              <div class="welcome-feature-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                </svg>
-                <span><strong>Jawab Tugas 1 Detik</strong> aktif untuk soal pelajaran &amp; foto tugas secara akurat.</span>
-              </div>
-              <div class="welcome-feature-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                </svg>
-                <span><strong>Penjaga Anti-Intip 3D</strong> aktif: jika ada orang lain menengok, aplikasi otomatis kembali.</span>
-              </div>
-              <div class="welcome-feature-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px;">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-                <span><strong>Foto Diam Jangan Goyang</strong> otomatis memotret (bulat ceklis) lalu langsung mengirim ke AI.</span>
-              </div>
-            </div>
-          </div>
-          <div class="msg-meta">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
-            </svg>
-            <span>AI Acak Siap • Dev #adit</span>
-          </div>
-        </div>
-      </div>
-    </main>
+    <main class="chat-container" id="chat-container"></main>
 
     <!-- Composer Bawah -->
     <div class="composer-wrapper">
-      <div class="mode-tugas-bar">
-        <button class="tugas-chip" id="btn-toggle-tugas">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      <div class="composer-top-info">
+        <span style="display:inline-flex;align-items:center;gap:6px;color:#7dd3fc;font-weight:600;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
           </svg>
-          <span id="tugas-chip-label">Mode Jawab Tugas 1 Detik: AKTIF</span>
-        </button>
-        <span id="active-model-label" style="color:#67e8f9;font-weight:600;">AI Acak: Siap</span>
+          <span>Khusus Kertas Screenshot Ujian</span>
+        </span>
+        <span id="active-model-label" style="color:#93c5fd;font-weight:600;">AI pintar • Dev #adit</span>
       </div>
 
+      <!-- Bar Preview Gambar Galeri -->
       <div id="gallery-preview-bar">
-        <div class="preview-thumb-round">
-          <img id="gallery-preview-img" src="" alt="Preview" />
-          <span class="preview-mini-check">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          </span>
+        <div class="preview-thumb-rect">
+          <img id="gallery-preview-img" src="" alt="Preview Soal" />
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:700;color:#e2e8f0;">Foto Galeri Siap Dikirim</div>
-          <div style="font-size:11px;color:#94a3b8;">Bisa ditambah teks pertanyaan atau langsung kirim</div>
+          <div style="font-size:13px;font-weight:700;color:#f0f9ff;">Foto Soal Siap Dianalisis</div>
+          <div style="font-size:11px;color:#93c5fd;">Pastikan hanya kertas ujian atau screenshot soal</div>
         </div>
         <button class="icon-btn" id="btn-remove-gallery" style="width:32px;height:32px;" title="Hapus Foto">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1159,26 +1055,50 @@
         </button>
       </div>
 
+      <!-- Bar Rekaman VN (Voice Note) -->
+      <div id="vn-recording-bar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="pulse-dot" style="background:#f43f5e;box-shadow:0 0 12px #f43f5e;"></span>
+          <span style="font-size:13px;font-weight:700;">Merekam VN: <span id="vn-timer">00:00</span></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-pill" id="btn-cancel-vn" style="padding:7px 12px;font-size:12px;border-color:rgba(244,63,94,0.45);">Batal</button>
+          <button class="btn-pill primary" id="btn-send-vn" style="padding:7px 14px;font-size:12px;">Kirim VN</button>
+        </div>
+      </div>
+
       <div class="composer-bar">
         <input type="file" id="gallery-input" accept="image/*" hidden />
 
-        <button class="icon-btn" id="btn-gallery" title="Upload Foto dari Galeri">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Upload Galeri -->
+        <button class="icon-btn" id="btn-gallery" title="Upload Foto / Screenshot Ujian">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
             <circle cx="8.5" cy="8.5" r="1.5"/>
             <polyline points="21 15 16 10 5 21"/>
           </svg>
         </button>
 
-        <button class="icon-btn" id="btn-cam-inline" title="Foto Diam Jangan Goyang">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Kamera Full Screen HD -->
+        <button class="icon-btn" id="btn-cam-inline" title="Foto Kertas Ujian Otomatis HD">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
             <circle cx="12" cy="13" r="3"/>
           </svg>
         </button>
 
+        <!-- Rekam VN (Voice Note) -->
+        <button class="icon-btn" id="btn-vn-record" title="Rekam Suara (VN)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+
         <div class="composer-input-box">
-          <textarea id="msg-input" rows="1" placeholder="Tulis soal tugas / pesan (bisa bareng foto galeri)..."></textarea>
+          <textarea id="msg-input" rows="1" placeholder="Ketik soal / pesan (bisa bareng foto galeri)..."></textarea>
         </div>
 
         <button class="btn-send" id="btn-send" title="Kirim ke AI">
@@ -1190,131 +1110,134 @@
     </div>
   </section>
 
-  <!-- ================= 4. MODAL KAMERA DIAM JANGAN GOYANG ================= -->
+  <!-- ================= 4. KAMERA FULL SCREEN HD POP-UP OTOMATIS ================= -->
   <div id="camera-panel">
-    <div class="cam-top-bar">
-      <div class="cam-status-pill" id="cam-status-pill">
-        <span class="pulse-dot" style="background:currentColor;box-shadow:none;"></span>
-        <span id="cam-status-text">Menyiapkan kamera...</span>
+    <video id="cam-video" autoplay playsinline muted></video>
+    <div class="cam-flash" id="cam-flash"></div>
+
+    <div class="cam-fullscreen-overlay">
+      <div class="cam-top-bar">
+        <div class="cam-status-pill" id="cam-status-pill">
+          <span class="pulse-dot"></span>
+          <span id="cam-status-text">Menyiapkan kamera...</span>
+        </div>
+        <button class="icon-btn" id="btn-close-camera" title="Tutup Kamera" style="background:rgba(2,11,28,0.82);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
       </div>
-      <button class="icon-btn" id="btn-close-camera" title="Tutup Kamera">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
 
-    <div class="cam-circle-stage">
-      <svg class="cam-ring-svg" viewBox="0 0 290 290">
-        <circle class="cam-ring-bg" cx="145" cy="145" r="136"></circle>
-        <circle class="cam-ring-progress" id="cam-ring-progress" cx="145" cy="145" r="136"></circle>
-      </svg>
+      <!-- Bingkai Fokus Kertas Ujian -->
+      <div class="cam-focus-frame">
+        <div class="frame-corner fc-tl"></div>
+        <div class="frame-corner fc-tr"></div>
+        <div class="frame-corner fc-bl"></div>
+        <div class="frame-corner fc-br"></div>
+        <div class="cam-rule-badge">Hanya untuk kerts ujian</div>
+      </div>
 
-      <div class="cam-video-mask">
-        <video id="cam-video" autoplay playsinline muted></video>
-        <div class="cam-flash" id="cam-flash"></div>
-
-        <div class="snap-result-overlay" id="snap-result-overlay">
-          <div class="big-check-circle">
-            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
+      <div class="cam-bottom-area">
+        <div class="cam-progress-track">
+          <div class="cam-progress-fill" id="cam-progress-fill"></div>
+        </div>
+        <div class="cam-controls">
+          <button class="btn-pill" id="btn-switch-cam">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
             </svg>
-          </div>
-          <span style="margin-top:10px;font-weight:800;font-size:14px;color:#ecfdf5;">Bulat Ceklis • Kirim ke AI</span>
+            <span>Ganti Kamera</span>
+          </button>
+          <button class="btn-pill primary" id="btn-manual-snap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+            <span>Foto HD Sekarang</span>
+          </button>
         </div>
       </div>
     </div>
+  </div>
 
-    <p style="font-size:13px;color:#94a3b8;text-align:center;max-width:340px;">
-      <strong>Diam jangan goyang!</strong> Saat kamera stabil, sistem otomatis memotret (bulat ceklis) lalu langsung menjawab tugas atau foto Anda.
-    </p>
-
-    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-      <button class="btn-pill" id="btn-switch-cam">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
-          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-        </svg>
-        <span>Ganti Kamera</span>
-      </button>
-      <button class="btn-pill primary" id="btn-manual-snap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
-          <circle cx="12" cy="13" r="3"/>
-        </svg>
-        <span>Foto Sekarang</span>
-      </button>
+  <!-- Pop Up Full Screen Selesai Otomatis -->
+  <div class="snap-popup-done" id="snap-popup-done">
+    <img id="snap-popup-img" class="snap-popup-preview" src="" alt="Hasil Foto HD" />
+    <div style="width:62px;height:62px;border-radius:50%;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 32px rgba(16,185,129,0.6);">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
     </div>
+    <h3 style="font-size:19px;font-weight:800;color:#ecfdf5;">Foto Otomatis Selesai</h3>
+    <p style="font-size:13px;color:#93c5fd;">Mengirim soal ke AI untuk dianalisis secara teliti...</p>
   </div>
 
   <canvas id="motion-canvas" width="64" height="48" hidden></canvas>
   <canvas id="capture-canvas" hidden></canvas>
 
-  <script type="module">
-    import { FilesetResolver, FaceLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs";
+  <script>
+    // ================= KONFIGURASI API AI STUDIO 2.3.1 & #adit =================
+    const API_VERSION = "AI pintar 2.3.1";
+    const DEV_TAG = "#adit";
+    const GEMINI_API_KEY = "AQ.Ab8RN6JHZ76nwg2ixVJ-_pyCGtA7jDgGx1vqlvIHXGoEuUdFoQ";
+    const STATE_STORAGE_KEY = "adit_ai_ujian_state_v3";
 
-    // ================= HELPER FULL LOGO SVG =================
-    function getSvgIcon(name, size = 14, color = "currentColor") {
+    const RANDOM_AI_MODELS = [
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ];
+
+    // ================= HELPER SVG LOGO =================
+    function svgIcon(name, size = 14, color = "currentColor") {
       const icons = {
         check: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
-        shieldOk: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-        alert: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
-        close: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
-        bolt: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-        scan: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>`,
-        chat: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
+        copy: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+        volume: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+        mute: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+        bolt: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        shield: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        alert: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+        hd: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15V9M11 15V9M7 12h4M15 9h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2V9z"/></svg>`
       };
       return icons[name] || "";
     }
 
-    // ================= KONFIGURASI API AI STUDIO 2.3.1 & #adit =================
-    const API_VERSION = "AI Studio 2.3.1";
-    const DEV_TAG = "#adit";
-    const GEMINI_API_KEY = "AQ.Ab8RN6JHZ76nwg2ixVJ-_pyCGtA7jDgGx1vqlvIHXGoEuUdFoQ";
-    const OWNER_STORAGE_KEY = "adit_face_id_3d_owner_v1";
-
-    const RANDOM_AI_MODELS = [
-      "gemini-3.5-flash-lite",
-      "gemini-3.1-flash-lite",
-      "gemini-3.8-flash",
-      "gemini-3.6-flash"
-    ];
-
     // ================= ELEMEN DOM =================
     const dashboardScreen = document.getElementById("dashboard-screen");
-    const intruderBanner = document.getElementById("intruder-alert-banner");
     const btnEnterAi = document.getElementById("btn-enter-ai");
 
-    const faceidScreen = document.getElementById("faceid-screen");
-    const btnCancelFaceId = document.getElementById("btn-cancel-faceid");
-    const btnResetOwner = document.getElementById("btn-reset-owner");
-    const faceidVideo = document.getElementById("faceid-video");
-    const particle3DCanvas = document.getElementById("particle-3d-canvas");
-    const p3dCtx = particle3DCanvas.getContext("2d");
-    const faceidStatusBadge = document.getElementById("faceid-status-badge");
-    const faceidHeading = document.getElementById("faceid-heading");
-    const faceidSub = document.getElementById("faceid-sub");
+    const usernameModal = document.getElementById("username-modal");
+    const usernameInput = document.getElementById("username-input");
+    const btnCloseUsernameModal = document.getElementById("btn-close-username-modal");
+    const btnConfirmUsername = document.getElementById("btn-confirm-username");
 
     const aiScreen = document.getElementById("ai-screen");
     const btnBackDashboard = document.getElementById("btn-back-dashboard");
-    const guardVideo = document.getElementById("guard-video");
-    const guardMiniCanvas = document.getElementById("guard-mini-canvas");
-    const guardMiniCtx = guardMiniCanvas.getContext("2d");
-    const guardHud = document.getElementById("guard-hud");
-    const guardHudIcon = document.getElementById("guard-hud-icon");
-    const guardHudText = document.getElementById("guard-hud-text");
+    const btnEditUsername = document.getElementById("btn-edit-username");
+    const headerUsernameText = document.getElementById("header-username-text");
+    const btnMuteToggle = document.getElementById("btn-mute-toggle");
+    const muteIconWrap = document.getElementById("mute-icon-wrap");
+    const muteTextLabel = document.getElementById("mute-text-label");
 
     const chatContainer = document.getElementById("chat-container");
+    const activeModelLabel = document.getElementById("active-model-label");
     const msgInput = document.getElementById("msg-input");
     const btnSend = document.getElementById("btn-send");
-    const btnToggleTugas = document.getElementById("btn-toggle-tugas");
-    const activeModelLabel = document.getElementById("active-model-label");
 
     const galleryInput = document.getElementById("gallery-input");
     const btnGallery = document.getElementById("btn-gallery");
     const galleryPreviewBar = document.getElementById("gallery-preview-bar");
     const galleryPreviewImg = document.getElementById("gallery-preview-img");
     const btnRemoveGallery = document.getElementById("btn-remove-gallery");
+
+    const btnVnRecord = document.getElementById("btn-vn-record");
+    const vnRecordingBar = document.getElementById("vn-recording-bar");
+    const vnTimerEl = document.getElementById("vn-timer");
+    const btnCancelVn = document.getElementById("btn-cancel-vn");
+    const btnSendVn = document.getElementById("btn-send-vn");
 
     const btnOpenCamera = document.getElementById("btn-open-camera");
     const btnCamInline = document.getElementById("btn-cam-inline");
@@ -1326,441 +1249,222 @@
     const camFlash = document.getElementById("cam-flash");
     const camStatusPill = document.getElementById("cam-status-pill");
     const camStatusText = document.getElementById("cam-status-text");
-    const camRingProgress = document.getElementById("cam-ring-progress");
-    const snapResultOverlay = document.getElementById("snap-result-overlay");
+    const camProgressFill = document.getElementById("cam-progress-fill");
+    const snapPopupDone = document.getElementById("snap-popup-done");
+    const snapPopupImg = document.getElementById("snap-popup-img");
 
     const motionCanvas = document.getElementById("motion-canvas");
     const motionCtx = motionCanvas.getContext("2d", { willReadFrequently: true });
     const captureCanvas = document.getElementById("capture-canvas");
     const captureCtx = captureCanvas.getContext("2d");
 
-    // ================= STATE APLIKASI =================
-    let faceLandmarker = null;
-    let faceIdStream = null;
-    let faceIdAnimId = null;
-    let guardStream = null;
-    let guardAnimId = null;
-    let isGuardPausedForRearCam = false;
+    // ================= STATE PERSISTEN (TIDAK HILANG SAAT REFRESH) =================
+    let appState = {
+      username: "",
+      inAiMode: false,
+      isMuted: false,
+      messages: [] // { role: 'user'|'ai', text, imageDataUrl?, audioDataUrl?, meta? }
+    };
 
-    let enrollSamples = [];
-    const ENROLL_TARGET = 14;
-    let verifyMatchCount = 0;
-    let intruderStrikes = 0;
-
-    let tugasModeActive = true;
     let selectedGalleryImage = null;
-    let chatHistory = [];
     let isSending = false;
 
+    // State Kamera Full Screen HD
     let snapStream = null;
     let useEnvironmentCam = true;
     let motionTimer = null;
     let prevFrameData = null;
     let stillCounter = 0;
-    const STILL_TARGET = 14;
-    const MOTION_THRESHOLD = 11.0;
+    const STILL_TARGET = 12; // ~1.2 detik diam -> otomatis foto HD
+    const MOTION_THRESHOLD = 10.5;
     let isSnapLocked = false;
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 136;
 
-    const ambientParticles = Array.from({ length: 48 }, () => ({
-      x: (Math.random() - 0.5) * 2,
-      y: (Math.random() - 0.5) * 2,
-      z: Math.random() * 1.4 + 0.3,
-      vx: (Math.random() - 0.5) * 0.006,
-      vy: (Math.random() - 0.5) * 0.006
-    }));
+    // State VN (Voice Note)
+    let mediaRecorder = null;
+    let vnStream = null;
+    let vnChunks = [];
+    let vnTimerInterval = null;
+    let vnSeconds = 0;
+    let vnCancelled = false;
 
-    // ================= MEDIAPIPE FACE ID 3D (478 LANDMARK) =================
-    async function ensureFaceLandmarker() {
-      if (faceLandmarker) return faceLandmarker;
-      const vision = await FilesetResolver.forVisionTasks(
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
-      );
-      const opts = {
-        baseOptions: {
-          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
-          delegate: "GPU"
-        },
-        runningMode: "VIDEO",
-        numFaces: 4,
-        minFaceDetectionConfidence: 0.55,
-        minFacePresenceConfidence: 0.55,
-        minTrackingConfidence: 0.55
-      };
+    // ================= LOAD & SAVE LOCALSTORAGE =================
+    function loadPersistedState() {
       try {
-        faceLandmarker = await FaceLandmarker.createFromOptions(vision, opts);
-      } catch {
-        opts.baseOptions.delegate = "CPU";
-        faceLandmarker = await FaceLandmarker.createFromOptions(vision, opts);
-      }
-      return faceLandmarker;
-    }
-
-    function dist3D(a, b) {
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      const dz = (a.z - b.z) * 1.15;
-      return Math.hypot(dx, dy, dz);
-    }
-
-    function extract3DFaceSignature(lm) {
-      const scaleA = dist3D(lm[33], lm[263]);
-      const scaleB = dist3D(lm[168], lm[152]);
-      const base = (scaleA + scaleB) * 0.5 || 0.001;
-
-      const pairs = [
-        [33, 133], [362, 263], [133, 362], [33, 263],
-        [168, 1], [129, 358], [1, 2], [61, 291],
-        [13, 14], [1, 13], [14, 152], [10, 168],
-        [234, 454], [172, 397], [33, 61], [263, 291],
-        [1, 234], [1, 454], [107, 336], [70, 300],
-        [159, 145], [386, 374]
-      ];
-      return pairs.map(([i, j]) => dist3D(lm[i], lm[j]) / base);
-    }
-
-    function compare3DSignatures(sigA, sigB) {
-      if (!sigA || !sigB || sigA.length !== sigB.length) return { match: false, score: 0 };
-      let sumSq = 0;
-      for (let i = 0; i < sigA.length; i++) {
-        const diff = sigA[i] - sigB[i];
-        sumSq += diff * diff;
-      }
-      const rms = Math.sqrt(sumSq / sigA.length);
-      const similarity = Math.max(0, Math.min(100, Math.round((1 - rms / 0.14) * 100)));
-      return { match: rms < 0.058, rms, score: similarity };
-    }
-
-    function getSavedOwnerSignature() {
-      try {
-        const raw = localStorage.getItem(OWNER_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function saveOwnerSignature(samples) {
-      const len = samples[0].length;
-      const avg = new Array(len).fill(0);
-      for (const s of samples) {
-        for (let i = 0; i < len; i++) avg[i] += s[i];
-      }
-      for (let i = 0; i < len; i++) avg[i] /= samples.length;
-      localStorage.setItem(OWNER_STORAGE_KEY, JSON.stringify(avg));
-      return avg;
-    }
-
-    function render3DParticles(ctx, width, height, faces, modeColor = "cyan", timeMs = 0) {
-      ctx.clearRect(0, 0, width, height);
-
-      const palette = {
-        cyan: { main: "0, 240, 255", sec: "99, 102, 241" },
-        emerald: { main: "16, 185, 129", sec: "0, 240, 255" },
-        danger: { main: "244, 63, 94", sec: "251, 113, 133" }
-      }[modeColor] || { main: "0, 240, 255", sec: "99, 102, 241" };
-
-      const rot = timeMs * 0.0007;
-      for (const p of ambientParticles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x > 1 || p.x < -1) p.vx *= -1;
-        if (p.y > 1 || p.y < -1) p.vy *= -1;
-
-        const rx = p.x * Math.cos(rot) - (p.z - 1) * Math.sin(rot);
-        const perspective = 1.4 / (p.z + 0.8);
-        const sx = width * 0.5 + rx * width * 0.42 * perspective;
-        const sy = height * 0.5 + p.y * height * 0.42 * perspective;
-        const r = Math.max(0.8, 2.2 * perspective);
-
-        ctx.fillStyle = `rgba(${palette.sec}, ${0.35 * perspective})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!faces || faces.length === 0) return;
-
-      faces.forEach((lm, faceIdx) => {
-        const isExtraPerson = faceIdx > 0;
-        const rgb = isExtraPerson ? "244, 63, 94" : palette.main;
-
-        const contourGroups = [
-          [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109, 10],
-          [33, 160, 158, 133, 153, 144, 33],
-          [362, 385, 387, 263, 373, 380, 362],
-          [168, 6, 197, 195, 5, 4, 1, 19, 94, 2],
-          [61, 40, 37, 0, 267, 270, 291, 321, 314, 17, 84, 91, 61]
-        ];
-
-        ctx.lineWidth = 1.1;
-        ctx.strokeStyle = `rgba(${rgb}, 0.45)`;
-        for (const group of contourGroups) {
-          ctx.beginPath();
-          group.forEach((idx, k) => {
-            const pt = lm[idx];
-            const px = (1 - pt.x) * width;
-            const py = pt.y * height;
-            if (k === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
-          ctx.stroke();
+        const raw = localStorage.getItem(STATE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.username = parsed.username || "";
+          appState.inAiMode = Boolean(parsed.inAiMode);
+          appState.isMuted = Boolean(parsed.isMuted);
+          appState.messages = Array.isArray(parsed.messages) ? parsed.messages : [];
         }
+      } catch (e) {
+        console.warn("Gagal muat state:", e);
+      }
 
-        for (let i = 0; i < lm.length; i += 2) {
-          const pt = lm[i];
-          const px = (1 - pt.x) * width;
-          const py = pt.y * height;
-          const depthFactor = Math.max(0.4, Math.min(1.9, 1 - pt.z * 4.5));
-          const radius = 1.1 * depthFactor;
-          const alpha = Math.min(0.95, 0.38 * depthFactor);
+      updateMuteUI();
+      if (appState.username) {
+        headerUsernameText.textContent = appState.username;
+      }
 
-          ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(px, py, radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-    }
-
-    // ================= FLOW FACE ID 3D WAJIB MASUK =================
-    btnEnterAi.addEventListener("click", openFaceIdGate);
-    btnCancelFaceId.addEventListener("click", closeFaceIdGate);
-    btnResetOwner.addEventListener("click", () => {
-      localStorage.removeItem(OWNER_STORAGE_KEY);
-      enrollSamples = [];
-      verifyMatchCount = 0;
-      updateFaceIdTexts();
-    });
-
-    function updateFaceIdTexts() {
-      const saved = getSavedOwnerSignature();
-      if (!saved) {
-        faceidHeading.textContent = "Daftarkan Face ID 3D Pemilik Resmi";
-        faceidSub.textContent = "Tahan wajah Anda di tengah lingkaran partikel 3D untuk mendaftarkan wajah pemilik resmi.";
-        btnResetOwner.style.display = "none";
+      if (appState.inAiMode && appState.username) {
+        showAiModeScreen();
+        renderAllSavedMessages();
       } else {
-        faceidHeading.textContent = "Verifikasi Face ID 3D Wajib";
-        faceidSub.textContent = "Pindai wajah pemilik resmi untuk masuk ke Mode AI. Orang lain otomatis ditolak.";
-        btnResetOwner.style.display = "inline-flex";
+        showDashboardScreen();
       }
     }
 
-    async function openFaceIdGate() {
-      intruderBanner.classList.remove("show");
-      faceidScreen.classList.add("open");
-      enrollSamples = [];
-      verifyMatchCount = 0;
-      updateFaceIdTexts();
-      setFaceIdBadge("scan", "Menyalakan Kamera & AI 3D...", "");
-
-      try {
-        await ensureFaceLandmarker();
-        faceIdStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
-          audio: false
-        });
-        faceidVideo.srcObject = faceIdStream;
-        await faceidVideo.play();
-        runFaceIdScanLoop();
-      } catch (err) {
-        setFaceIdBadge("alert", "Kamera/Face ID 3D butuh HTTPS atau localhost", "danger");
-        console.error(err);
-      }
-    }
-
-    function setFaceIdBadge(iconName, text, type) {
-      faceidStatusBadge.className = "faceid-status-badge" + (type ? ` ${type}` : "");
-      faceidStatusBadge.innerHTML = `${getSvgIcon(iconName, 15)}<span></span>`;
-      faceidStatusBadge.querySelector("span").textContent = text;
-    }
-
-    function closeFaceIdGate() {
-      if (faceIdAnimId) cancelAnimationFrame(faceIdAnimId);
-      faceIdAnimId = null;
-      if (faceIdStream) {
-        faceIdStream.getTracks().forEach(t => t.stop());
-        faceIdStream = null;
-      }
-      faceidScreen.classList.remove("open");
-    }
-
-    function runFaceIdScanLoop() {
-      let lastVideoTime = -1;
-
-      const loop = (now) => {
-        if (!faceIdStream) return;
-        let faces = [];
-
-        if (faceidVideo.readyState >= 2 && faceidVideo.currentTime !== lastVideoTime) {
-          lastVideoTime = faceidVideo.currentTime;
-          const res = faceLandmarker.detectForVideo(faceidVideo, performance.now());
-          faces = res?.faceLandmarks || [];
-        }
-
-        const savedOwner = getSavedOwnerSignature();
-        let colorMode = "cyan";
-
-        if (faces.length > 1) {
-          colorMode = "danger";
-          enrollSamples = [];
-          verifyMatchCount = 0;
-          setFaceIdBadge("alert", "Lebih dari 1 wajah. Pastikan hanya pemilik resmi.", "danger");
-        } else if (faces.length === 1) {
-          const sig = extract3DFaceSignature(faces[0]);
-
-          if (!savedOwner) {
-            enrollSamples.push(sig);
-            const pct = Math.min(100, Math.round((enrollSamples.length / ENROLL_TARGET) * 100));
-            setFaceIdBadge("scan", `Memindai Partikel 3D Pemilik: ${pct}%`, "ok");
-            colorMode = "emerald";
-
-            if (enrollSamples.length >= ENROLL_TARGET) {
-              saveOwnerSignature(enrollSamples);
-              setFaceIdBadge("check", "Wajah Pemilik Resmi Tersimpan. Membuka AI...", "ok");
-              render3DParticles(p3dCtx, 298, 298, faces, "emerald", now);
-              setTimeout(() => unlockAndEnterAiMode(), 650);
-              return;
-            }
-          } else {
-            const check = compare3DSignatures(sig, savedOwner);
-            if (check.match) {
-              verifyMatchCount++;
-              colorMode = "emerald";
-              setFaceIdBadge("shieldOk", `Pemilik Resmi (${check.score}%) — Membuka...`, "ok");
-              if (verifyMatchCount >= 5) {
-                render3DParticles(p3dCtx, 298, 298, faces, "emerald", now);
-                setTimeout(() => unlockAndEnterAiMode(), 350);
-                return;
-              }
-            } else {
-              verifyMatchCount = Math.max(0, verifyMatchCount - 1);
-              colorMode = "danger";
-              setFaceIdBadge("close", `Wajah Tidak Cocok (${check.score}%) — Akses Ditolak`, "danger");
-            }
-          }
-        } else {
-          verifyMatchCount = 0;
-          setFaceIdBadge("scan", "Arahkan wajah ke tengah lingkaran 3D", "");
-        }
-
-        render3DParticles(p3dCtx, 298, 298, faces, colorMode, now);
-        faceIdAnimId = requestAnimationFrame(loop);
+    function savePersistedState() {
+      const trySave = (stateObj) => {
+        localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(stateObj));
       };
 
-      faceIdAnimId = requestAnimationFrame(loop);
+      try {
+        trySave(appState);
+      } catch {
+        // Jika penyimpanan penuh akibat foto HD banyak, pangkas media pada pesan terlama tanpa hapus teks
+        const trimmed = {
+          ...appState,
+          messages: appState.messages.map((m, idx) => {
+            if (idx < appState.messages.length - 6) {
+              return { ...m, imageDataUrl: null, audioDataUrl: null };
+            }
+            return m;
+          })
+        };
+        try {
+          trySave(trimmed);
+        } catch {
+          trimmed.messages = trimmed.messages.slice(-12);
+          try { trySave(trimmed); } catch {}
+        }
+      }
     }
 
-    // ================= MASUK MODE AI + PENJAGA ANTI-INTIP CONTINUOUS =================
-    function unlockAndEnterAiMode() {
-      closeFaceIdGate();
-      dashboardScreen.classList.add("hidden");
-      aiScreen.classList.add("active");
-      msgInput.focus();
-      startContinuousFaceGuard();
-    }
-
-    btnBackDashboard.addEventListener("click", () => exitAiToDashboard(false));
-
-    function exitAiToDashboard(isIntruder = false) {
-      stopContinuousFaceGuard();
-      stopSnapCamera();
+    // ================= NAVIGASI & USERNAME =================
+    function showDashboardScreen() {
+      appState.inAiMode = false;
+      savePersistedState();
       aiScreen.classList.remove("active");
       dashboardScreen.classList.remove("hidden");
-      if (isIntruder) intruderBanner.classList.add("show");
+      stopSpeech();
     }
 
-    async function startContinuousFaceGuard() {
-      stopContinuousFaceGuard();
-      isGuardPausedForRearCam = false;
-      intruderStrikes = 0;
+    function showAiModeScreen() {
+      appState.inAiMode = true;
+      savePersistedState();
+      dashboardScreen.classList.add("hidden");
+      aiScreen.classList.add("active");
+      headerUsernameText.textContent = appState.username;
 
-      try {
-        await ensureFaceLandmarker();
-        guardStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user", width: { ideal: 320 }, height: { ideal: 240 } },
-          audio: false
+      if (appState.messages.length === 0) {
+        const welcomeText = `Halo ${appState.username}, saya siap membantu menjawab soal ujian dengan cepat dan teliti. Silakan kirim teks, rekam suara VN, atau foto kertas/screenshot ujian.`;
+        appState.messages.push({
+          role: "ai",
+          text: welcomeText,
+          meta: `${API_VERSION} • ${DEV_TAG}`
         });
-        guardVideo.srcObject = guardStream;
-        await guardVideo.play();
-
-        let lastCheck = 0;
-        const guardLoop = (now) => {
-          if (!guardStream || isGuardPausedForRearCam) return;
-
-          if (now - lastCheck > 180 && guardVideo.readyState >= 2) {
-            lastCheck = now;
-            const res = faceLandmarker.detectForVideo(guardVideo, performance.now());
-            const faces = res?.faceLandmarks || [];
-            const savedOwner = getSavedOwnerSignature();
-
-            if (faces.length > 1) {
-              intruderStrikes += 2;
-              guardHud.classList.add("warn");
-              guardHudIcon.innerHTML = getSvgIcon("alert", 14);
-              guardHudText.textContent = "Orang Lain Menengok";
-              render3DParticles(guardMiniCtx, 26, 26, faces, "danger", now);
-            } else if (faces.length === 1 && savedOwner) {
-              const check = compare3DSignatures(extract3DFaceSignature(faces[0]), savedOwner);
-              if (!check.match) {
-                intruderStrikes++;
-                guardHud.classList.add("warn");
-                guardHudIcon.innerHTML = getSvgIcon("alert", 14);
-                guardHudText.textContent = `Wajah Asing (${check.score}%)`;
-                render3DParticles(guardMiniCtx, 26, 26, faces, "danger", now);
-              } else {
-                intruderStrikes = 0;
-                guardHud.classList.remove("warn");
-                guardHudIcon.innerHTML = getSvgIcon("shieldOk", 14);
-                guardHudText.textContent = `Pemilik Resmi (${check.score}%)`;
-                render3DParticles(guardMiniCtx, 26, 26, faces, "emerald", now);
-              }
-            } else {
-              intruderStrikes = Math.max(0, intruderStrikes - 1);
-              guardHud.classList.remove("warn");
-              guardHudIcon.innerHTML = getSvgIcon("scan", 14);
-              guardHudText.textContent = "Guard 3D Siaga";
-              render3DParticles(guardMiniCtx, 26, 26, [], "cyan", now);
-            }
-
-            if (intruderStrikes >= 4) {
-              exitAiToDashboard(true);
-              return;
-            }
-          }
-
-          guardAnimId = requestAnimationFrame(guardLoop);
-        };
-
-        guardAnimId = requestAnimationFrame(guardLoop);
-      } catch (err) {
-        guardHudIcon.innerHTML = getSvgIcon("alert", 14);
-        guardHudText.textContent = "Guard 3D Offline";
-        console.warn("Guard error:", err);
+        savePersistedState();
       }
+      renderAllSavedMessages();
     }
 
-    function stopContinuousFaceGuard() {
-      if (guardAnimId) cancelAnimationFrame(guardAnimId);
-      guardAnimId = null;
-      if (guardStream) {
-        guardStream.getTracks().forEach(t => t.stop());
-        guardStream = null;
+    btnEnterAi.addEventListener("click", () => {
+      if (appState.username.trim()) {
+        showAiModeScreen();
+      } else {
+        openUsernameModal();
       }
-    }
-
-    // ================= MODE TUGAS 1 DETIK & INPUT COMPOSER =================
-    btnToggleTugas.addEventListener("click", () => {
-      tugasModeActive = !tugasModeActive;
-      btnToggleTugas.classList.toggle("off", !tugasModeActive);
-      btnToggleTugas.innerHTML = tugasModeActive
-        ? `${getSvgIcon("bolt", 13)}<span>Mode Jawab Tugas 1 Detik: AKTIF</span>`
-        : `${getSvgIcon("chat", 13)}<span>Mode Chat Santai: AKTIF</span>`;
     });
 
+    btnEditUsername.addEventListener("click", openUsernameModal);
+
+    function openUsernameModal() {
+      usernameInput.value = appState.username || "";
+      usernameModal.classList.add("open");
+      setTimeout(() => usernameInput.focus(), 50);
+    }
+
+    btnCloseUsernameModal.addEventListener("click", () => {
+      usernameModal.classList.remove("open");
+    });
+
+    btnConfirmUsername.addEventListener("click", submitUsername);
+    usernameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitUsername();
+      }
+    });
+
+    function submitUsername() {
+      const name = usernameInput.value.trim();
+      if (!name) {
+        usernameInput.focus();
+        return;
+      }
+      appState.username = name;
+      headerUsernameText.textContent = name;
+      usernameModal.classList.remove("open");
+      showAiModeScreen();
+    }
+
+    btnBackDashboard.addEventListener("click", showDashboardScreen);
+
+    // ================= SUARA AUDIO BACA JAWABAN AI & SENYAPKAN =================
+    btnMuteToggle.addEventListener("click", () => {
+      appState.isMuted = !appState.isMuted;
+      if (appState.isMuted) stopSpeech();
+      updateMuteUI();
+      savePersistedState();
+    });
+
+    function updateMuteUI() {
+      btnMuteToggle.classList.toggle("muted", appState.isMuted);
+      muteIconWrap.innerHTML = appState.isMuted
+        ? svgIcon("mute", 15, "#fda4af")
+        : svgIcon("volume", 15, "#7dd3fc");
+      muteTextLabel.textContent = appState.isMuted ? "Disenyapkan" : "Suara Aktif";
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakAiAnswer(rawText) {
+      if (appState.isMuted || !("speechSynthesis" in window) || !rawText) return;
+      stopSpeech();
+
+      const cleanForSpeech = rawText
+        .replace(/\*\*/g, "")
+        .replace(/[`#]/g, "")
+        .replace(/\n+/g, ". ")
+        .trim();
+
+      const utter = new SpeechSynthesisUtterance(cleanForSpeech);
+      utter.lang = "id-ID";
+      utter.rate = 1.03;
+      utter.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
+      if (idVoice) utter.voice = idVoice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ================= MENGETIK TANPA DELAY (0ms LAG) =================
+    let resizeRaf = null;
     msgInput.addEventListener("input", () => {
-      msgInput.style.height = "auto";
-      msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + "px";
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        msgInput.style.height = "auto";
+        msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + "px";
+        resizeRaf = null;
+      });
     });
 
     msgInput.addEventListener("keydown", (e) => {
@@ -1770,23 +1474,40 @@
       }
     });
 
+    // ================= UPLOAD GALERI + PESAN TEKS =================
     btnGallery.addEventListener("click", () => galleryInput.click());
 
     galleryInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = reader.result;
+
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        // Pertahankan resolusi tinggi (maks 2048px) agar teks soal ujian tetap tajam & terbaca teliti
+        const maxDim = 2048;
+        let w = img.naturalWidth;
+        let h = img.naturalHeight;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        captureCanvas.width = w;
+        captureCanvas.height = h;
+        captureCtx.drawImage(img, 0, 0, w, h);
+        const dataUrl = captureCanvas.toDataURL("image/jpeg", 0.92);
+        URL.revokeObjectURL(objUrl);
+
         selectedGalleryImage = {
           base64: dataUrl.split(",")[1],
-          mimeType: file.type || "image/jpeg",
+          mimeType: "image/jpeg",
           dataUrl
         };
         galleryPreviewImg.src = dataUrl;
         galleryPreviewBar.classList.add("show");
       };
-      reader.readAsDataURL(file);
+      img.src = objUrl;
       galleryInput.value = "";
     });
 
@@ -1807,13 +1528,108 @@
       msgInput.value = "";
       msgInput.style.height = "auto";
       clearGallerySelection();
-      sendToAI({ text, image: imageObj, isRoundSnap: false });
+      sendToAI({ text, image: imageObj });
     }
 
-    // ================= KAMERA DIAM JANGAN GOYANG OTOMATIS FOTO =================
+    // ================= REKAM VN (VOICE NOTE) AKURAT =================
+    btnVnRecord.addEventListener("click", startVnRecording);
+    btnCancelVn.addEventListener("click", cancelVnRecording);
+    btnSendVn.addEventListener("click", finishAndSendVn);
+
+    async function startVnRecording() {
+      if (isSending || mediaRecorder) return;
+      stopSpeech();
+
+      try {
+        vnStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        vnChunks = [];
+        vnCancelled = false;
+        vnSeconds = 0;
+        vnTimerEl.textContent = "00:00";
+
+        const preferredMime = MediaRecorder.isTypeSupported("audio/webm")
+          ? "audio/webm"
+          : (MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "");
+
+        mediaRecorder = preferredMime
+          ? new MediaRecorder(vnStream, { mimeType: preferredMime })
+          : new MediaRecorder(vnStream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) vnChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          cleanupVnStream();
+          if (vnCancelled || vnChunks.length === 0) return;
+
+          const rawType = mediaRecorder?.mimeType || "audio/webm";
+          const cleanMime = rawType.split(";")[0] || "audio/webm";
+          const blob = new Blob(vnChunks, { type: cleanMime });
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = reader.result;
+            const base64 = dataUrl.split(",")[1];
+            const pendingText = msgInput.value.trim();
+            if (pendingText) {
+              msgInput.value = "";
+              msgInput.style.height = "auto";
+            }
+            sendToAI({
+              text: pendingText,
+              audio: { base64, mimeType: cleanMime, dataUrl }
+            });
+          };
+          reader.readAsDataURL(blob);
+          mediaRecorder = null;
+        };
+
+        mediaRecorder.start();
+        vnRecordingBar.classList.add("show");
+
+        vnTimerInterval = setInterval(() => {
+          vnSeconds++;
+          const m = String(Math.floor(vnSeconds / 60)).padStart(2, "0");
+          const s = String(vnSeconds % 60).padStart(2, "0");
+          vnTimerEl.textContent = `${m}:${s}`;
+        }, 1000);
+      } catch (err) {
+        alert("Mikrofon tidak dapat diakses. Pastikan izin mikrofon aktif dan berjalan di HTTPS / localhost.");
+        console.error(err);
+      }
+    }
+
+    function cleanupVnStream() {
+      if (vnTimerInterval) { clearInterval(vnTimerInterval); vnTimerInterval = null; }
+      vnRecordingBar.classList.remove("show");
+      if (vnStream) {
+        vnStream.getTracks().forEach(t => t.stop());
+        vnStream = null;
+      }
+    }
+
+    function cancelVnRecording() {
+      vnCancelled = true;
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      } else {
+        cleanupVnStream();
+      }
+      mediaRecorder = null;
+    }
+
+    function finishAndSendVn() {
+      vnCancelled = false;
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+    }
+
+    // ================= KAMERA FULL SCREEN POP-UP OTOMATIS HD =================
     btnOpenCamera.addEventListener("click", openSnapCameraModal);
     btnCamInline.addEventListener("click", openSnapCameraModal);
-    btnCloseCamera.addEventListener("click", closeSnapAndResumeGuard);
+    btnCloseCamera.addEventListener("click", stopSnapCamera);
 
     btnSwitchCam.addEventListener("click", () => {
       useEnvironmentCam = !useEnvironmentCam;
@@ -1821,36 +1637,29 @@
     });
 
     btnManualSnap.addEventListener("click", () => {
-      if (!isSnapLocked && snapStream) triggerAutoSnap();
+      if (!isSnapLocked && snapStream) triggerAutoSnapHD();
     });
 
     async function openSnapCameraModal() {
-      isGuardPausedForRearCam = true;
-      stopContinuousFaceGuard();
+      stopSpeech();
       cameraPanel.classList.add("open");
       await startSnapCameraStream();
     }
 
-    function closeSnapAndResumeGuard() {
-      stopSnapCamera();
-      if (aiScreen.classList.contains("active")) startContinuousFaceGuard();
-    }
-
     async function startSnapCameraStream() {
       stopSnapStreamOnly();
-      camRingProgress.style.strokeDashoffset = RING_CIRCUMFERENCE;
+      camProgressFill.style.width = "0%";
       isSnapLocked = true;
       prevFrameData = null;
       stillCounter = 0;
-      snapResultOverlay.classList.remove("show");
-      setCamStatus("Menghidupkan kamera...", false);
+      setCamStatus("Menyiapkan kamera HD...", false);
 
       try {
         snapStream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: useEnvironmentCam ? { ideal: "environment" } : "user",
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
           },
           audio: false
         });
@@ -1860,9 +1669,9 @@
         setTimeout(() => {
           if (!snapStream) return;
           isSnapLocked = false;
-          setCamStatus("Diam jangan goyang untuk foto otomatis", false);
+          setCamStatus("Diam jangan goyang • Otomatis Foto HD", false);
           startMotionDetection();
-        }, 700);
+        }, 650);
       } catch (err) {
         setCamStatus("Kamera gagal diakses (perlu izin / HTTPS)", false);
         console.error(err);
@@ -1877,7 +1686,7 @@
     function stopSnapCamera() {
       stopSnapStreamOnly();
       cameraPanel.classList.remove("open");
-      camRingProgress.style.strokeDashoffset = RING_CIRCUMFERENCE;
+      camProgressFill.style.width = "0%";
     }
 
     function setCamStatus(text, isStill) {
@@ -1908,37 +1717,42 @@
           if (avgDiff < MOTION_THRESHOLD) {
             stillCounter++;
             const pct = Math.min(100, Math.round((stillCounter / STILL_TARGET) * 100));
-            setCamStatus(`Diam jangan goyang... (${pct}%)`, true);
-            camRingProgress.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - stillCounter / STILL_TARGET);
+            setCamStatus(`Stabil HD (${pct}%) — Jangan goyang`, true);
+            camProgressFill.style.width = `${pct}%`;
 
-            if (stillCounter >= STILL_TARGET) triggerAutoSnap();
+            if (stillCounter >= STILL_TARGET) triggerAutoSnapHD();
           } else {
             stillCounter = Math.max(0, stillCounter - 2);
-            setCamStatus("Goyang terdeteksi — diamkan kamera", false);
-            camRingProgress.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - stillCounter / STILL_TARGET);
+            const pct = Math.round((stillCounter / STILL_TARGET) * 100);
+            setCamStatus("Terdeteksi goyang — diamkan kamera", false);
+            camProgressFill.style.width = `${pct}%`;
           }
         }
         prevFrameData = new Uint8ClampedArray(curr);
       }, 100);
     }
 
-    function triggerAutoSnap() {
+    function triggerAutoSnapHD() {
       isSnapLocked = true;
-      camRingProgress.style.strokeDashoffset = 0;
+      camProgressFill.style.width = "100%";
       camFlash.classList.add("active");
-      setTimeout(() => camFlash.classList.remove("active"), 160);
+      setTimeout(() => camFlash.classList.remove("active"), 150);
 
-      const w = camVideo.videoWidth || 720;
-      const h = camVideo.videoHeight || 720;
+      // Tangkap resolusi penuh HD dari stream kamera
+      const w = camVideo.videoWidth || 1920;
+      const h = camVideo.videoHeight || 1080;
       captureCanvas.width = w;
       captureCanvas.height = h;
       captureCtx.drawImage(camVideo, 0, 0, w, h);
 
-      const dataUrl = captureCanvas.toDataURL("image/jpeg", 0.88);
+      const dataUrl = captureCanvas.toDataURL("image/jpeg", 0.94);
       const base64 = dataUrl.split(",")[1];
 
-      setCamStatus("Bulat Ceklis Berhasil", true);
-      snapResultOverlay.classList.add("show");
+      stopSnapCamera();
+
+      // Pop-up full screen otomatis selesai
+      snapPopupImg.src = dataUrl;
+      snapPopupDone.classList.add("show");
 
       const pendingText = msgInput.value.trim();
       if (pendingText) {
@@ -1947,17 +1761,44 @@
       }
 
       setTimeout(() => {
-        closeSnapAndResumeGuard();
+        snapPopupDone.classList.remove("show");
         sendToAI({
           text: pendingText,
           image: { base64, mimeType: "image/jpeg", dataUrl },
-          isRoundSnap: true
+          isAutoHD: true
         });
       }, 750);
     }
 
-    // ================= CHAT RENDER (LOGO ORANG & LOGO AI MUTER) =================
-    function appendUserBubble({ text, image, isRoundSnap }) {
+    // ================= FORMAT TEKS RAPI & RENDER CHAT =================
+    function formatCleanAiHtml(rawText) {
+      const escaped = rawText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      const lines = escaped.split(/\n+/);
+      return lines.map(line => {
+        const formatted = line
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/^\*\s+/, "• ");
+        return `<p>${formatted}</p>`;
+      }).join("");
+    }
+
+    function renderAllSavedMessages() {
+      chatContainer.innerHTML = "";
+      for (const msg of appState.messages) {
+        if (msg.role === "user") {
+          renderUserBubbleElement(msg);
+        } else {
+          renderAiBubbleElement(msg);
+        }
+      }
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function renderUserBubbleElement({ text, imageDataUrl, audioDataUrl, isAutoHD }) {
       const wrapper = document.createElement("div");
       wrapper.className = "msg-wrapper user";
 
@@ -1965,8 +1806,7 @@
       avatar.className = "avatar-circle avatar-user";
       avatar.innerHTML = `
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
         </svg>
       `;
 
@@ -1976,45 +1816,115 @@
       const bubble = document.createElement("div");
       bubble.className = "msg-bubble";
 
-      if (image) {
-        if (isRoundSnap) {
-          const roundWrap = document.createElement("div");
-          roundWrap.className = "chat-photo-round-wrap";
-          roundWrap.innerHTML = `
-            <img src="${image.dataUrl}" alt="Foto Otomatis" />
-            <div class="chat-photo-check">${getSvgIcon("check", 15, "#ffffff")}</div>
-          `;
-          bubble.appendChild(roundWrap);
-        } else {
-          const imgEl = document.createElement("img");
-          imgEl.className = "chat-photo-gallery";
-          imgEl.src = image.dataUrl;
-          bubble.appendChild(imgEl);
-        }
+      if (imageDataUrl) {
+        const hdWrap = document.createElement("div");
+        hdWrap.className = "chat-photo-hd-wrap";
+        hdWrap.innerHTML = `
+          <img src="${imageDataUrl}" alt="Foto Soal Ujian" />
+          <div class="hd-badge-corner">${svgIcon("hd", 12, "#fff")}<span>${isAutoHD ? "AUTO HD" : "HD"}</span></div>
+        `;
+        bubble.appendChild(hdWrap);
       }
 
-      const displayText = text || (image ? "Jawab & analisis foto/tugas ini dengan cepat dan akurat." : "");
-      if (displayText) {
+      if (audioDataUrl) {
+        const audioEl = document.createElement("audio");
+        audioEl.className = "vn-audio-player";
+        audioEl.controls = true;
+        audioEl.src = audioDataUrl;
+        bubble.appendChild(audioEl);
+      }
+
+      if (text) {
         const textNode = document.createElement("div");
-        textNode.textContent = displayText;
+        textNode.textContent = text;
         bubble.appendChild(textNode);
       }
 
       const meta = document.createElement("div");
       meta.className = "msg-meta";
-      meta.innerHTML = isRoundSnap
-        ? `${getSvgIcon("check", 12, "#34d399")}<span>Pemilik Resmi • Foto Diam Bulat Ceklis</span>`
-        : `${getSvgIcon("shieldOk", 12, "#38bdf8")}<span>Pemilik Resmi</span>`;
+      meta.innerHTML = `${svgIcon("check", 12, "#38bdf8")}<span></span>`;
+      meta.querySelector("span").textContent = appState.username || "User";
 
       col.appendChild(bubble);
       col.appendChild(meta);
       wrapper.appendChild(avatar);
       wrapper.appendChild(col);
       chatContainer.appendChild(wrapper);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
+      return wrapper;
     }
 
-    function createStreamingAiBubble() {
+    function renderAiBubbleElement({ text, meta, isError }) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "msg-wrapper ai";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar-circle avatar-ai";
+      avatar.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+      `;
+
+      const col = document.createElement("div");
+      col.className = "msg-content-col";
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble ai-formatted-text";
+      if (isError) {
+        bubble.style.borderColor = "rgba(244, 63, 94, 0.55)";
+        bubble.style.color = "#fda4af";
+      }
+      bubble.innerHTML = formatCleanAiHtml(text);
+
+      // Tombol Salin Teks & Putar Audio Suara AI
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "ai-actions-row";
+
+      const btnCopy = document.createElement("button");
+      btnCopy.className = "msg-action-btn";
+      btnCopy.innerHTML = `${svgIcon("copy", 13)}<span>Salin Teks</span>`;
+      btnCopy.addEventListener("click", () => {
+        const plain = text.replace(/\*\*/g, "");
+        navigator.clipboard.writeText(plain).then(() => {
+          btnCopy.classList.add("copied");
+          btnCopy.innerHTML = `${svgIcon("check", 13, "#6ee7b7")}<span>Tersalin</span>`;
+          setTimeout(() => {
+            btnCopy.classList.remove("copied");
+            btnCopy.innerHTML = `${svgIcon("copy", 13)}<span>Salin Teks</span>`;
+          }, 1500);
+        });
+      });
+
+      const btnSpeak = document.createElement("button");
+      btnSpeak.className = "msg-action-btn";
+      btnSpeak.innerHTML = `${svgIcon("volume", 13)}<span>Putar Suara</span>`;
+      btnSpeak.addEventListener("click", () => {
+        if (appState.isMuted) {
+          appState.isMuted = false;
+          updateMuteUI();
+          savePersistedState();
+        }
+        speakAiAnswer(text);
+      });
+
+      actionsRow.appendChild(btnCopy);
+      actionsRow.appendChild(btnSpeak);
+
+      const metaEl = document.createElement("div");
+      metaEl.className = "msg-meta";
+      metaEl.innerHTML = `${svgIcon(isError ? "alert" : "shield", 12, isError ? "#fb7185" : "#38bdf8")}<span></span>`;
+      metaEl.querySelector("span").textContent = meta || `${API_VERSION} • ${DEV_TAG}`;
+
+      col.appendChild(bubble);
+      col.appendChild(actionsRow);
+      col.appendChild(metaEl);
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(col);
+      chatContainer.appendChild(wrapper);
+      return { wrapper, avatar, bubble, actionsRow, metaEl };
+    }
+
+    function createProcessingAiBubble() {
       const wrapper = document.createElement("div");
       wrapper.className = "msg-wrapper ai";
 
@@ -2030,21 +1940,20 @@
       col.className = "msg-content-col";
 
       const bubble = document.createElement("div");
-      bubble.className = "msg-bubble";
-      bubble.textContent = "Menghitung jawaban akurat...";
+      bubble.className = "msg-bubble ai-formatted-text";
+      bubble.innerHTML = `<p>Sedang memproses...</p>`;
 
-      const meta = document.createElement("div");
-      meta.className = "msg-meta";
-      meta.innerHTML = `${getSvgIcon("bolt", 12, "#67e8f9")}<span>AI sedang memproses (${API_VERSION})...</span>`;
+      const metaEl = document.createElement("div");
+      metaEl.className = "msg-meta";
+      metaEl.innerHTML = `${svgIcon("bolt", 12, "#00d2ff")}<span>Meneliti jawaban akurat untuk ${appState.username}...</span>`;
 
       col.appendChild(bubble);
-      col.appendChild(meta);
+      col.appendChild(metaEl);
       wrapper.appendChild(avatar);
       wrapper.appendChild(col);
       chatContainer.appendChild(wrapper);
       chatContainer.scrollTop = chatContainer.scrollHeight;
-
-      return { avatar, bubble, meta };
+      return { wrapper, avatar, bubble, metaEl };
     }
 
     function shuffleArray(arr) {
@@ -2056,40 +1965,72 @@
       return copy;
     }
 
-    async function sendToAI({ text, image, isRoundSnap }) {
+    async function sendToAI({ text = "", image = null, audio = null, isAutoHD = false }) {
       isSending = true;
       btnSend.disabled = true;
+      stopSpeech();
 
-      appendUserBubble({ text, image, isRoundSnap });
-      const aiUi = createStreamingAiBubble();
+      const displayUserText = text || (image ? "Tolong periksa dan jawab soal ujian pada foto ini secara teliti." : (audio ? "Pesan Suara (VN)" : ""));
+
+      const userMsgRecord = {
+        role: "user",
+        text: displayUserText,
+        imageDataUrl: image ? image.dataUrl : null,
+        audioDataUrl: audio ? audio.dataUrl : null,
+        isAutoHD
+      };
+      appState.messages.push(userMsgRecord);
+      savePersistedState();
+      renderUserBubbleElement(userMsgRecord);
+
+      const processingUi = createProcessingAiBubble();
       const startTime = performance.now();
 
-      const promptText = text || "Tolong jawab soal/tugas pada gambar ini dengan sangat cepat, ringkas, tepat, dan akurat dalam bahasa Indonesia.";
-      const userParts = [{ text: promptText }];
+      const userParts = [{
+        text: text || (image
+          ? `Periksa foto ini dengan sangat teliti. Jika valid kertas/screenshot ujian, jawab soalnya dengan singkat, rapi, dan akurat untuk ${appState.username}.`
+          : `Dengarkan rekaman suara VN dari ${appState.username} ini dan jawab pertanyaannya dengan singkat, rapi, dan akurat.`)
+      }];
+
       if (image) {
-        userParts.push({
-          inlineData: { mimeType: image.mimeType, data: image.base64 }
-        });
+        userParts.push({ inlineData: { mimeType: image.mimeType, data: image.base64 } });
+      }
+      if (audio) {
+        userParts.push({ inlineData: { mimeType: audio.mimeType, data: audio.base64 } });
       }
 
-      const systemPrompt = tugasModeActive
-        ? "Kamu adalah asisten AI Jawab Tugas super cepat dan akurat milik developer #adit. Jika user bertanya soal pelajaran, matematika, IPA, bahasa, coding, atau foto soal tugas: berikan JAWABAN INTI LANGSUNG di baris pertama dengan benar, lalu ikuti langkah singkat yang jelas dan mudah dipahami dalam bahasa Indonesia."
-        : "Kamu adalah AI asisten terpercaya, aman, akurat, dan benar buatan developer #adit. Jawab dalam bahasa Indonesia dengan ramah dan jelas.";
+      // Bangun riwayat teks terakhir untuk konteks
+      const recentHistory = appState.messages
+        .slice(-7, -1)
+        .filter(m => m.text)
+        .map(m => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+      const systemInstructionText = `Kamu adalah guru & asisten ujian terpercaya buatan developer #adit. Nama pengguna adalah "${appState.username}".
+ATURAN WAJIB:
+1. SELALU sebut dan sapa nama "${appState.username}" secara alami di dalam jawabanmu.
+2. JIKA ADA FOTO/GAMBAR: Periksa gambar dengan sangat teliti. HANYA izinkan foto kertas ujian, lembar tugas/soal, atau screenshot soal ujian. JIKA gambar menampilkan wajah/muka manusia, selfie, tubuh/badan orang, atau bukan materi ujian, TOLAK tegas namun sopan dengan kalimat seperti: "Maaf ${appState.username}, foto muka orang atau badan tidak diperbolehkan. Hanya foto kertas ujian atau screenshot soal yang dapat diproses." Jangan jawab hal lain jika foto melanggar.
+3. GAYA JAWABAN: Berikan jawaban yang AKURAT, BENAR, TERPERCAYA, SINGKAT, dan RAPI seperti penjelasan guru profesional (jangan bertele-tele dan jangan terdengar seperti teks AI yang kaku). Contoh format rapi:
+**Jawaban:** (jawaban inti langsung & tepat)
+**Penjelasan Singkat:** (2-4 kalimat padat, jelas, dan mudah dipahami).
+4. JIKA ADA VOICE NOTE (VN): Dengarkan audio pengguna dengan teliti lalu jawab secara akurat dalam bahasa Indonesia.`;
 
       const requestBody = {
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [...chatHistory.slice(-6), { role: "user", parts: userParts }]
+        systemInstruction: { parts: [{ text: systemInstructionText }] },
+        contents: [...recentHistory, { role: "user", parts: userParts }]
       };
 
       const models = shuffleArray(RANDOM_AI_MODELS);
       let fullReply = "";
       let usedModel = "";
-      let firstTokenLatency = null;
+      let firstLatency = null;
       let lastError = "";
 
       for (const modelId of models) {
         try {
-          activeModelLabel.textContent = `AI Acak: ${modelId}`;
+          activeModelLabel.textContent = `AI Pintar: ${modelId}`;
           const sseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:streamGenerateContent?alt=sse`;
 
           const res = await fetch(sseUrl, {
@@ -2102,15 +2043,15 @@
           });
 
           if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            lastError = errData?.error?.message || `HTTP ${res.status}`;
+            const errJson = await res.json().catch(() => ({}));
+            lastError = errJson?.error?.message || `HTTP ${res.status}`;
             continue;
           }
 
           const reader = res.body.getReader();
           const decoder = new TextDecoder("utf-8");
           let buffer = "";
-          let modelStreamText = "";
+          let streamText = "";
 
           while (true) {
             const { value, done } = await reader.read();
@@ -2128,52 +2069,74 @@
 
               try {
                 const parsed = JSON.parse(jsonStr);
-                const chunkText = parsed?.candidates?.[0]?.content?.parts
+                const chunk = parsed?.candidates?.[0]?.content?.parts
                   ?.map(p => p.text || "")
                   .join("");
 
-                if (chunkText) {
-                  if (firstTokenLatency === null) {
-                    firstTokenLatency = ((performance.now() - startTime) / 1000).toFixed(2);
-                    aiUi.bubble.textContent = "";
+                if (chunk) {
+                  if (firstLatency === null) {
+                    firstLatency = ((performance.now() - startTime) / 1000).toFixed(2);
                   }
-                  modelStreamText += chunkText;
-                  aiUi.bubble.textContent = modelStreamText;
+                  streamText += chunk;
+                  processingUi.bubble.innerHTML = formatCleanAiHtml(streamText);
                   chatContainer.scrollTop = chatContainer.scrollHeight;
                 }
-              } catch { /* Abaikan potongan parsial */ }
+              } catch {}
             }
           }
 
-          if (modelStreamText.trim()) {
-            fullReply = modelStreamText.trim();
+          if (streamText.trim()) {
+            fullReply = streamText.trim();
             usedModel = modelId;
             break;
           }
         } catch (err) {
-          lastError = err.message || "Koneksi terputus";
+          lastError = err.message || "Koneksi terganggu";
         }
       }
 
-      aiUi.avatar.classList.remove("spinning");
+      // Hapus bubble sementara & simpan bubble final lengkap dengan tombol Salin Teks & Putar Audio
+      processingUi.wrapper.remove();
 
       if (fullReply) {
-        const totalSec = ((performance.now() - startTime) / 1000).toFixed(2);
-        chatHistory.push({ role: "user", parts: [{ text: promptText + (image ? " [Foto]" : "") }] });
-        chatHistory.push({ role: "model", parts: [{ text: fullReply }] });
-        aiUi.meta.innerHTML = `${getSvgIcon("bolt", 12, "#00f0ff")}<span>Mulai ${firstTokenLatency || totalSec} dtk • AI Acak: ${usedModel} • ${API_VERSION} • ${DEV_TAG}</span>`;
-        activeModelLabel.textContent = `AI Acak: ${usedModel}`;
+        const metaText = `${firstLatency || "1.00"} dtk • AI Pintar: ${usedModel} • ${API_VERSION} • ${DEV_TAG}`;
+        const aiMsgRecord = {
+          role: "ai",
+          text: fullReply,
+          meta: metaText,
+          isError: false
+        };
+        appState.messages.push(aiMsgRecord);
+        savePersistedState();
+        renderAiBubbleElement(aiMsgRecord);
+        activeModelLabel.textContent = `AI Pintar: ${usedModel}`;
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+
+        // Baca jawaban AI dengan suara audio (kecuali jika disenyapkan)
+        speakAiAnswer(fullReply);
       } else {
-        aiUi.bubble.style.borderColor = "rgba(244, 63, 94, 0.55)";
-        aiUi.bubble.style.color = "#fda4af";
-        aiUi.bubble.textContent = `Gagal memanggil AI (${lastError}). Pastikan koneksi internet aktif & API Key valid.`;
-        aiUi.meta.innerHTML = `${getSvgIcon("alert", 12, "#fb7185")}<span>Error • ${API_VERSION} • ${DEV_TAG}</span>`;
-        activeModelLabel.textContent = "AI Acak: Siap";
+        const errMsgRecord = {
+          role: "ai",
+          text: `Maaf ${appState.username}, gagal memproses permintaan (${lastError}). Silakan periksa koneksi internet Anda dan coba lagi.`,
+          meta: `Gagal terhubung • ${API_VERSION} • ${DEV_TAG}`,
+          isError: true
+        };
+        appState.messages.push(errMsgRecord);
+        savePersistedState();
+        renderAiBubbleElement(errMsgRecord);
+        activeModelLabel.textContent = `AI Pintar • ${DEV_TAG}`;
+        chatContainer.scrollTop = chatContainer.scrollHeight;
       }
 
       isSending = false;
       btnSend.disabled = false;
     }
+
+    // Jalankan pemulihan state saat halaman dimuat
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+    loadPersistedState();
   </script>
 </body>
 </html>
